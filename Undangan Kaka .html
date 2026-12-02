@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Spesial</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s;
+        }
+
+        /* Tampilan Undangan Normal */
+        .container {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 300px;
+        }
+
+        h1 { color: #d4af37; font-size: 24px; }
+        p { color: #555; font-size: 16px; line-height: 1.5; }
+        
+        .btn {
+            background-color: #d4af37;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* Tampilan Virus (Awalnya disembunyikan) */
+        #virus-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            color: red;
+            display: none; /* Tersembunyi awal */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .jumcare-text {
+            font-size: 32px;
+            font-weight: bold;
+            animation: blink 0.5s infinite;
+        }
+
+        .idiot-text {
+            font-size: 24px;
+            color: yellow;
+            margin-top: 20px;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Halaman Undangan -->
+    <div class="container" id="invite-box">
+        <h1>Undangan Pernikahan</h1>
+        <p>Dengan memohon rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pernikahan kami.</p>
+        <p><strong>Rabu, 2 Desember 2026</strong></p>
+        <p>Klik tombol di bawah untuk melihat detail lokasi dan RSVP.</p>
+        
+        <!-- Tombol Pemicu -->
+        <button class="btn" onclick="bukaUndangan()">Buka Undangan</button>
+    </div>
+
+    <!-- Layar Virus -->
+    <div id="virus-screen">
+        <div class="jumcare-text">JUMCARE SYSTEM ERROR</div>
+        <div class="idiot-text">ARE YOU IDIOT?</div>
+        <p style="margin-top: 50px; color: white;">Sistem terkunci...</p>
+    </div>
+
+    <script>
+        function bukaUndangan() {
+            // 1. Minta Izin (Simulasi Klik Izin)
+            // Kita gunakan Notification API untuk memicu popup izin browser
+            if ("Notification" in window) {
+                Notification.requestPermission().then(function (permission) {
+                    if (permission === "granted") {
+                        // IZIN DITERIMA! Mulai Virus
+                        mulaiVirus();
+                    } else {
+                        // Jika ditolak, tetap paksa virus biar efeknya terasa
+                        mulaiVirus();
+                    }
+                });
+            } else {
+                // Browser lama, langsung virus
+                mulaiVirus();
+            }
+        }
+
+        function mulaiVirus() {
+            // Sembunyikan undangan
+            document.getElementById('invite-box').style.display = 'none';
+            
+            // Tampilkan layar virus
+            const virusScreen = document.getElementById('virus-screen');
+            virusScreen.style.display = 'flex';
+
+            // Efek Getar (Hanya bekerja di Android Chrome)
+            if (navigator.vibrate) {
+                navigator.vibrate([500, 200, 500, 200, 1000]);
+            }
+
+            // Loop teks "Are You Idiot"
+            let counter = 0;
+            setInterval(() => {
+                counter++;
+                if (counter % 2 === 0) {
+                    document.querySelector('.idiot-text').innerText = "ARE YOU IDIOT?";
+                } else {
+                    document.querySelector('.idiot-text').innerText = "SYSTEM LOCKED";
+                }
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
